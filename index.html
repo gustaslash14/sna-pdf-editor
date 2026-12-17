@@ -1963,10 +1963,10 @@ document.querySelectorAll('.draggable-img').forEach(el => {
 const img = el.querySelector('img');
 signaturesData.push({
 imgSrc: img.src,
-left: el.offsetLeft + 'px',
-top: el.offsetTop + 'px',
-width: el.offsetWidth + 'px',
-height: el.offsetHeight + 'px'
+left: el.style.left || (el.offsetLeft + 'px'),
+top: el.style.top || (el.offsetTop + 'px'),
+width: el.style.width || (el.offsetWidth + 'px'),
+height: el.style.height || (el.offsetHeight + 'px')
 });
 });
 signPageSignatures[signCurrentPageIndex] = signaturesData;
@@ -1976,10 +1976,10 @@ function recreateSignature(data) {
 const container = document.getElementById('sign-canvas-container');
 const div = document.createElement('div');
 div.className = 'draggable-img';
-div.style.left = (parseFloat(data.left) - CONTAINER_PADDING) + 'px';
-div.style.top = (parseFloat(data.top) - CONTAINER_PADDING) + 'px';
-div.style.width = (parseFloat(data.width) - ELEMENT_PADDING * 2) + 'px';
-div.style.height = (parseFloat(data.height) - ELEMENT_PADDING * 2) + 'px';
+div.style.left = data.left;
+div.style.top = data.top;
+div.style.width = data.width;
+div.style.height = data.height;
 const img = document.createElement('img');
 img.src = data.imgSrc;
 const btn = document.createElement('button');
